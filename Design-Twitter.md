@@ -86,4 +86,8 @@ Although our expected daily write load is 100 million and read load is 28 billio
 
 # Storage
 
+## Database Schema
+
+## Data Size Estimation
+
 # Scale
