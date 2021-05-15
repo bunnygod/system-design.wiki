@@ -34,15 +34,21 @@ We will be designing a simpler version of Twitter with the following requirement
 
 Let’s assume we have one billion total users with 200 million daily active users (DAU). Also assume we have 100 million new tweets every day and on average each user follows 200 people.
 
-How many favorites per day? If on average, each user favorites five tweets per day we will have:
+**How many favorites per day?**
+
+If on average, each user favorites five tweets per day we will have:
 
 **200M users * 5 favorites => 1B favorites**
 
-How many total tweet views will our system generate? Let’s assume on average a user visits their timeline two times a day and visits five other people’s pages. On each page if a user sees 20 tweets, then our system will generate 28B/day total tweet-views:
+**How many total tweet views will our system generate?**
+
+Let’s assume on average a user visits their timeline two times a day and visits five other people’s pages. On each page if a user sees 20 tweets, then our system will generate 28B/day total tweet-views:
 
 **200M DAU * ((2 + 5) * 20 tweets) => 28B/day**
 
-Storage Estimates Let’s say each tweet has 140 characters and we need two bytes to store a character without compression. Let’s assume we need 30 bytes to store metadata with each tweet (like ID, timestamp, user ID, etc.). Total storage we would need:
+**Storage Estimates**
+
+Let’s say each tweet has 140 characters and we need two bytes to store a character without compression. Let’s assume we need 30 bytes to store metadata with each tweet (like ID, timestamp, user ID, etc.). Total storage we would need:
 
 **100M * (280 + 30) bytes => 30GB/day**
 
@@ -52,7 +58,9 @@ Not all tweets will have media, let’s assume that on average every fifth tweet
 
 **(100M/5 photos * 200KB) + (100M/10 videos * 2MB) ~= 24TB/day**
 
-Bandwidth Estimates Since total ingress is 24TB per day, this would translate into 290MB/sec.
+**Bandwidth Estimates**
+
+Since total ingress is 24TB per day, this would translate into 290MB/sec.
 
 Remember that we have 28B tweet views per day. We must show the photo of every tweet (if it has a photo), but let’s assume that the users watch every 3rd video they see in their timeline. So, total egress will be:
 
