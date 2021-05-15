@@ -74,6 +74,10 @@ Remember that we have 28B tweet views per day. We must show the photo of every t
 
 # Service
 
+## System APIs
+
+## High-Level System Design
+
 # Storage
 
 # Scale
